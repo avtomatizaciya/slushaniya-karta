@@ -188,7 +188,7 @@ button.kpi:hover,button.kpi[aria-pressed=true]{border-color:#665fc4;background:#
  <div class="registry-footer"><button class="lnk" id="registryPrev">Назад</button><span id="registryPage" class="lbl2" aria-live="polite"></span><button class="lnk" id="registryNext">Дальше</button></div>
 </dialog>
 <main id="main">
-<section class="panel" id="pc" tabindex="0" aria-label="Цифры и диаграммы"><div class="kpis" id="kpis"><div id="metricTiles"></div><label class="kpi cb heritage-toggle"><input type="checkbox" id="heritageLayer"> <span>Показать ОКН на карте</span></label><label class="kpi cb heritage-toggle unesco-toggle"><input type="checkbox" id="unescoLayer"> <span>ЮНЕСКО и буферная зона</span></label><label class="kpi cb heritage-toggle protection-toggle"><input type="checkbox" id="protectionLayer"> <span>Зоны охраны памятников (ПЗО)</span></label><label class="kpi cb heritage-toggle oopt-toggle"><input type="checkbox" id="ooptLayer"> <span>Природные территории (ООПТ)</span></label></div><details class="metric-note"><summary>Как посчитаны цифры</summary><p id="metricNote"></p></details><label class="breakdown">Разбивка <select id="breakdown"></select></label><div id="charts"></div></section>
+<section class="panel" id="pc" tabindex="0" aria-label="Цифры и диаграммы"><div class="kpis" id="kpis"><div id="metricTiles"></div><label class="kpi cb heritage-toggle"><input type="checkbox" id="heritageLayer"> <span>Показать ОКН на карте</span></label><label class="kpi cb heritage-toggle egrkn-toggle"><input type="checkbox" id="egrknLayer"> <span>Все памятники (реестр Минкультуры)<br><small id="egrknCount"></small></span></label><label class="kpi cb heritage-toggle unesco-toggle"><input type="checkbox" id="unescoLayer"> <span>ЮНЕСКО и буферная зона</span></label><label class="kpi cb heritage-toggle protection-toggle"><input type="checkbox" id="protectionLayer"> <span>Зоны охраны памятников (ПЗО)</span></label><label class="kpi cb heritage-toggle oopt-toggle"><input type="checkbox" id="ooptLayer"> <span>Природные территории (ООПТ)</span></label></div><details class="metric-note"><summary>Как посчитаны цифры</summary><p id="metricNote"></p></details><label class="breakdown">Разбивка <select id="breakdown"></select></label><div id="charts"></div></section>
 <section class="panel on" id="pm"><div id="m"></div><div class="map-tools"><button class="map-tool" id="legendToggle" aria-controls="leg" aria-expanded="false">Условные знаки</button><button class="map-tool" id="opinionsToggle" aria-controls="strip" aria-expanded="false">Мнения</button></div><div id="strip" role="group" aria-label="Мнения авторов" title="Записи со страниц авторов ВКонтакте. У репостов указан источник."></div><div class="leg" id="leg"></div><div class="leg" id="leg2"></div><div class="leg" id="unescoLegend" hidden><i class="unesco-core"></i>Территория ЮНЕСКО<br><i class="unesco-buffer"></i>Буферная зона<br><a id="unescoSource" target="_blank" rel="noopener">Геопортал области</a></div><div class="leg" id="protectionLegend" hidden><i class="pzo-oz"></i>Охранные зоны<br><i class="pzo-zrz"></i>Регулирование застройки<br><i class="pzo-zopl"></i>Охраняемый ландшафт<br><a id="protectionSource" target="_blank" rel="noopener">Постановление № 640-п</a><br><small id="protectionCoverage"></small></div><div class="leg" id="ooptLegend" hidden><i class="oopt-core"></i>Граница ООПТ<br><i class="oopt-buffer"></i>Охранная зона<br><a id="ooptSource" target="_blank" rel="noopener">Перечень ООПТ города</a></div></section>
 <section class="panel" id="pl" tabindex="0" aria-label="Список слушаний и карточка"><div id="listv"><div class="lh"><b id="lc"></b><button class="lnk" id="shareList">Поделиться подборкой</button><select id="so" aria-label="Сортировка списка"><option value="end">по дате</option><option value="remarks">по замечаниям</option></select></div><div id="list"></div></div><div id="card" style="display:none"></div></section>
 </main>
@@ -251,31 +251,9 @@ const gpl=new GP({attribution:'генплан Ярославля (мэрия)',o
 const layer=L.featureGroup().addTo(m),outline=L.layerGroup().addTo(m);let mk={};
 m.createPane('hearingBoundaries').style.zIndex=420;
 m.createPane('projectParcels').style.zIndex=425;
-function parcelPopup(properties){
- const boundary=D.find(row=>row.id===openId)?.boundary;
- const url=value=>typeof value==='string'&&/^https:\/\/[^\s]+$/i.test(value);
- const geometrySource=[properties.geometry_source,properties.wfs_url,properties.source].find(url);
- const decisionSource=[properties.document,properties.act_url,properties.source].find(value=>url(value)&&value!==geometrySource);
- const generalSource=boundary?.sources?.find(source=>url(source.url));
- const detail=properties.precision||boundary?.precision;
- const sourceNote=properties.source&&!url(properties.source)?properties.source:'';
- const accuracy=properties.disputed?'Требует сверки':properties.approximate?'Ориентировочное положение':'';
- const links=new Map();
- if(geometrySource)links.set(geometrySource,'Источник контура');
- if(decisionSource)links.set(decisionSource,'Документ');
- if(url(properties.previous_source)&&!links.has(properties.previous_source))links.set(properties.previous_source,'Предыдущая редакция');
- if(!links.size&&generalSource)links.set(generalSource.url,'Источник по делу');
- return `<strong>${esc(properties.number)}</strong>${accuracy?`<p><b>${esc(accuracy)}</b></p>`:''}
-  ${detail?`<p>${esc(detail)}</p>`:''}${sourceNote?`<p>${esc(sourceNote)}</p>`:''}
-  ${[...links].map(([href,label])=>`<div><a href="${esc(href)}" target="_blank" rel="noopener">${label}</a></div>`).join('')}`;
-}
-const projectParcels=L.geoJSON(null,{pane:'projectParcels',bubblingMouseEvents:false,style:feature=>({color:feature.properties.disputed?'#a5440e':'#173f60',
+const projectParcels=L.geoJSON(null,{pane:'projectParcels',style:feature=>({color:feature.properties.disputed?'#a5440e':'#173f60',
  weight:feature.properties.outline?2:1.5,fill:!feature.properties.outline,fillOpacity:.05,dashArray:feature.properties.disputed||feature.properties.approximate?'5 4':null}),
- onEachFeature:(feature,parcel)=>{
-  const properties=feature.properties;
-  parcel.bindTooltip(esc(properties.number));
-  parcel.bindPopup(()=>parcelPopup(properties),{maxWidth:285,maxHeight:175,autoPanPadding:[12,12]});
- }
+ onEachFeature:(feature,parcel)=>parcel.bindTooltip(esc(feature.properties.number))
 }).addTo(m);
 function shapeOf(d){const rough=(d.how||'').startsWith('район'),bad=d.rec==='отказ',dash=(rough||d.approx||d.how?.includes('приблизительно'))?'5':null,base={color:bad?'#c00':COL[d.kind],weight:bad?3:2,fillColor:COL[d.kind],bubblingMouseEvents:false,dashArray:dash};
  const s=d.shape;let o;
@@ -332,7 +310,7 @@ $('fgo').hidden=!$('fg').checked;
 $('fg').onchange=()=>{$('fgo').hidden=!$('fg').checked;$('fg').checked?gpl.addTo(m):m.removeLayer(gpl);$('leg2').style.display=$('fg').checked?'block':'none'};
 $('fgo').oninput=()=>gpl.setOpacity($('fgo').value/100);
 const z15=()=>$('m').classList.toggle('z15',m.getZoom()>=15);m.on('zoomend',z15);z15();
-$('leg').innerHTML=Object.entries(COL).map(([k,v])=>`<i style="background:${v}"></i>${k}`).join('<br>')+'<br><span id="heritageLegend" hidden><i style="background:#006c59;border-radius:100%"></i>ОКН по адресу здания<br></span><small>Рамка/контур - затронутая территория. Красная - отказ. Пунктир - место неточное.</small>';
+$('leg').innerHTML=Object.entries(COL).map(([k,v])=>`<i style="background:${v}"></i>${k}`).join('<br>')+'<br><span id="heritageLegend" hidden><i style="background:#006c59;border-radius:100%"></i>ОКН по адресу здания<br></span><span id="egrknLegend" hidden><i style="background:#8b1e3f;border-radius:100%"></i>Памятник федерального значения<br><i style="background:#b45309;border-radius:100%"></i>регионального<br><i style="background:#6b7280;border-radius:100%"></i>местного<br></span><small>Рамка/контур - затронутая территория. Красная - отказ. Пунктир - место неточное.</small>';
 function legend2(){$('leg2').innerHTML='<b>Генплан: зоны</b> <small>(клик - фильтр)</small>'+GL.map(l=>`<span class="leg2i${F.gp===l.name?' sel':''}" data-gp="${esc(l.name)}"><i style="background:rgb(${l.rgb})"></i>${esc(l.name)}</span>`).join('')+'<small>Источник: карта функциональных зон генплана, сайт мэрии. Привязка приблизительная.</small>'}
 $('leg2').onclick=e=>{const s=e.target.closest('[data-gp]');if(s)tog('gp',s.dataset.gp)};
 // ---------- цифры

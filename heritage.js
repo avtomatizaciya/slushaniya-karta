@@ -61,6 +61,37 @@ $('heritageLayer').onchange=()=>{
  if ($('heritageLayer').checked && innerWidth<=940) setPanel('pm');
 };
 
+// Все памятники города из федерального реестра (ЕГРОКН, копия обновляется раз в неделю; build_egrkn.py)
+const egrkn = __EGRKN__;
+const egrknLayer = L.layerGroup();
+m.createPane('egrknPoints').style.zIndex=425;
+const egrknColors={'Федерального значения':'#8b1e3f','Регионального значения':'#b45309','Местного (муниципального) значения':'#6b7280'};
+function egrknRow(row) {
+ return `<li><strong>${esc(row.n)}</strong><br>${esc(row.a)}<br><small>${esc(row.c||'категория не указана')}${row.k?' · '+esc(row.k):''} · № ${esc(row.r)}</small></li>`;
+}
+function toggleEgrkn() {
+ $('egrknLegend').hidden=!$('egrknLayer').checked;
+ if (!$('egrknLayer').checked) {m.removeLayer(egrknLayer);return}
+ if (!egrknLayer.getLayers().length) {
+  const groups=new Map();
+  for (const row of egrkn.records) {const key=row.p.join(','); if(!groups.has(key))groups.set(key,[]); groups.get(key).push(row)}
+  for (const rows of groups.values()) {
+   const color=egrknColors[rows[0].c]||'#6b7280';
+   L.circleMarker(rows[0].p,{pane:'egrknPoints',radius:5,color:'#fff',weight:1.5,fillColor:color,fillOpacity:.95})
+    .bindPopup(()=>`<strong>Памятник · реестр Минкультуры</strong><ul class="heritage-list">${rows.map(egrknRow).join('')}</ul>
+     <p class="lbl2">Собственник обязан выполнять охранное обязательство: ремонт и любые работы - по согласованию с органом охраны.</p>
+     <a href="${esc(egrkn.card)}" target="_blank" rel="noopener">Открытые данные реестра</a>`,{maxHeight:260,maxWidth:310})
+    .addTo(egrknLayer);
+  }
+ }
+ egrknLayer.addTo(m);
+}
+$('egrknLayer').onchange=()=>{
+ toggleEgrkn();
+ if ($('egrknLayer').checked && innerWidth<=940) setPanel('pm');
+};
+$('egrknCount').textContent=`${egrkn.records.length} из ${egrkn.total} · реестр от ${egrkn.loaded.split('-').reverse().join('.')}`;
+
 const unesco = X.unesco;
 const unescoGroup = L.featureGroup();
 m.createPane('unescoZones').style.zIndex=390;
