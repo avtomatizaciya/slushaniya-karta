@@ -486,7 +486,7 @@ function card(d){if(d.project)return cardProject(d);if(d.arch)return cardArch(d)
  ${!st.open && (d.end || d.has_result) ? outcome(d) : ''}
  ${decisionBlock(d.decision)}
  ${st.open ? `<p>${when}${expo}</p><div class="btns"><button class="b blue" id="bs" aria-expanded="false" aria-controls="how">Как подать замечание</button><button class="b" id="bc">Добавить в календарь</button></div>
- <div id="how" hidden class="box"><a href="${esc(d.url)}" target="_blank" rel="noopener">Открыть объявление мэрии и проверить порядок подачи</a><p>${esc(X.tail)}</p><a href="https://www.gosuslugi.ru/" target="_blank" rel="noopener">Госуслуги</a></div>` : (!d.end ? `<p><a href="${esc(d.url)}" target="_blank" rel="noopener">Уточнить срок на портале мэрии</a></p>` : '')}
+ <div id="how" hidden class="box"><a href="${esc(d.url)}" target="_blank" rel="noopener">Открыть объявление мэрии и проверить порядок подачи</a><p>${esc((X.kinds[d.ckey]||{}).tail||X.tail)}</p><a href="https://www.gosuslugi.ru/" target="_blank" rel="noopener">Госуслуги</a></div>` : (!d.end ? `<p><a href="${esc(d.url)}" target="_blank" rel="noopener">Уточнить срок на портале мэрии</a></p>` : '')}
  <p><a href="${BOT}?start=ev_${d.id}" target="_blank" rel="noopener">Следить за этим слушанием</a></p>
  <h3>Что предлагают</h3><p>${esc(d.expl)}</p>${facts.length?'<table class="ft">'+facts.map(f=>`<tr><td>${f[0]}</td><td>${f[1]}</td></tr>`).join('')+'</table>':''}
  <p class="lbl2">Место на карте: ${esc(d.how||'не определено')}${d.approx?'. Границы приблизительные.':''}</p>
