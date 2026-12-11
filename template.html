@@ -199,7 +199,7 @@ button.kpi:hover,button.kpi[aria-pressed=true]{border-color:#665fc4;background:#
 <nav id="mtabs"><button data-p="pm" class="on">Карта</button><button data-p="pc">Цифры</button><button data-p="pl">Список</button></nav>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
 <script>
-const D=__DATA__,GL=__LEGEND__,GRID=__GRID__,DIST=__DIST__,X=__EXTRA__;const BOT='https://t.me/slushaniya_yaroslavl_bot';
+const D=__DATA__,GL=__LEGEND__,GRID=__GRID__,DIST=__DIST__,X=__EXTRA__;const BOT='https://t.me/slushaniya_yaroslavl_bot';const RC={'Дзержинский':'dzerzh','Заволжский':'zavolga','Кировский':'kirov','Красноперекопский':'perekop','Ленинский':'lenin','Фрунзенский':'frunze'};
 const COL={'Планировка и межевание':'#2a7ab9','Межевание':'#5aa9e6','Условно разрешённый вид':'#e08a1e','Отклонение от параметров':'#8e5bb5','Дорога / линейный объект':'#444','Другое':'#999','Генеральный план':'#0f766e','Правила землепользования и застройки (ПЗЗ)':'#b45309','Смена вида использования':'#be123c'};
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const $=i=>document.getElementById(i);
@@ -487,7 +487,7 @@ function card(d){if(d.project)return cardProject(d);if(d.arch)return cardArch(d)
  ${decisionBlock(d.decision)}
  ${st.open ? `<p>${when}${expo}</p><div class="btns"><button class="b blue" id="bs" aria-expanded="false" aria-controls="how">Как подать замечание</button><button class="b" id="bc">Добавить в календарь</button></div>
  <div id="how" hidden class="box"><a href="${esc(d.url)}" target="_blank" rel="noopener">Открыть объявление мэрии и проверить порядок подачи</a><p>${esc((X.kinds[d.ckey]||{}).tail||X.tail)}</p><a href="https://www.gosuslugi.ru/" target="_blank" rel="noopener">Госуслуги</a></div>` : (!d.end ? `<p><a href="${esc(d.url)}" target="_blank" rel="noopener">Уточнить срок на портале мэрии</a></p>` : '')}
- <p><a href="${BOT}?start=ev_${d.id}" target="_blank" rel="noopener">Следить за этим слушанием</a></p>
+ <p><a href="${BOT}?start=ev_${d.id}" target="_blank" rel="noopener">Следить за этим слушанием</a>${RC[d.district]?` · <a href="${BOT}?start=r_${RC[d.district]}" target="_blank" rel="noopener">все слушания района в Telegram</a>`:''}</p>
  <h3>Что предлагают</h3><p>${esc(d.expl)}</p>${facts.length?'<table class="ft">'+facts.map(f=>`<tr><td>${f[0]}</td><td>${f[1]}</td></tr>`).join('')+'</table>':''}
  <p class="lbl2">Место на карте: ${esc(d.how||'не определено')}${d.approx?'. Границы приблизительные.':''}</p>
  ${boundarySources(d.boundary)}
