@@ -10,3 +10,7 @@ print('points', len(d))
 # слой «Округа депутатов» (okruga.js + okruga.json из build_okruga.py)
 _page = out/'index.html'
 _page.write_text(_page.read_text(encoding='utf-8').replace('__OKRUGA_SCRIPT__', (r/'okruga.js').read_text(encoding='utf-8').replace('__OKRUGA__', (r/'okruga.json').read_text(encoding='utf-8'))), encoding='utf-8')
+
+# Открытый снимок карты домов без имён жителей и служебных записей.
+(out / 'neighbors').mkdir(exist_ok=True)
+shutil.copyfile(r / 'neighbors/index.html', out / 'neighbors/index.html')
