@@ -117,3 +117,11 @@ header[role=banner] nav.hub{padding:5px 0;gap:6px;overflow:visible}
 .rankLine{display:grid;grid-template-columns:1fr 60px 40px;gap:6px;padding:7px 0;font-size:13px;border-bottom:1px solid #e6eaf2}
 .rankLine span:last-child{text-align:right}
 #pc #permTools{padding-bottom:36px}
+@media(max-width:940px){
+ #zoneTag:not([hidden]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:relative}
+ #zoneTag b{grid-column:1/-1;min-height:32px;display:flex;align-items:center;gap:4px;flex-wrap:wrap;padding-right:40px}
+ #zoneTag #clearZone{position:absolute;top:0;right:0;width:36px}
+ #zoneTag :is(#areaCount,#areaBuild,#nearBot){padding:5px 2px;height:100%;text-align:center;box-sizing:border-box}
+ #zoneTag #nearBot{line-height:1.2}
+ #zoneTag:not(:has(#nearBot)){grid-template-columns:1fr 1fr}
+}
