@@ -14,3 +14,7 @@ _page.write_text(_page.read_text(encoding='utf-8').replace('__OKRUGA_SCRIPT__', 
 # Открытый снимок карты домов без имён жителей и служебных записей.
 (out / 'neighbors').mkdir(exist_ok=True)
 shutil.copyfile(r / 'neighbors/index.html', out / 'neighbors/index.html')
+
+# Apply the optional layer after the standard hearing map has been rendered.
+from build_permits import build
+build(out,d)

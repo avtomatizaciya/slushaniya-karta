@@ -1,0 +1,163 @@
+#pm{container-type:inline-size}
+.trial,.ptag{display:inline-flex;align-items:center;font-size:12px;background:#e8e6ff;color:#4232a8;border-radius:20px;padding:3px 9px;font-weight:650}
+.permitswitch{display:flex;align-items:center;gap:6px;cursor:pointer;font-weight:650}
+.permitswitch input{height:17px;width:17px;margin:0;accent-color:#5143cc}
+.permitswitch:has(:checked){background:#eeecff;border-color:#938bea;color:#352995}
+#permBox{margin:8px 8px 0;border:1px solid #d6deed;border-radius:9px;overflow:hidden}
+#permBox .permitswitch{padding:9px 10px;gap:8px;font-size:14px}
+.permitswitch small{margin-left:auto;font-weight:400;color:#505f79}
+#permTools:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:8px}
+#permTools label[for]{font-size:12px;font-weight:650;margin-top:3px}
+#permTools #permLaw{flex:1 0 100%;width:100%;font-size:13px}
+#permTools details,#permTools .pnote{font-size:12px;line-height:1.4;margin:0;width:100%}
+#permTools summary{cursor:pointer;color:#4438b8}
+#permDetail .audit{border-left:3px solid #6055dd;background:#f6f5ff;padding:9px;margin:12px 0}
+#permDetail .audit a{display:inline-block;margin:3px 6px 3px 0}
+#permDetail .audit h3{margin:0 0 6px}
+#permTools select,#permList,#permDetail input,#permMode{min-width:0;border:1px solid #ced8e7;border-radius:7px;min-height:33px;padding:4px 5px;background:white;color:var(--ink);font:inherit}
+#permTools select,#permList{flex:1 1 auto;cursor:pointer;font-size:12px}
+#permList{color:white;background:#4438b8;border-color:#4438b8}
+#permTools .pkey{flex:1 0 100%;display:flex;justify-content:space-evenly;font-size:11px;color:#36455a}
+.pkey span:before,.ptype:before{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:0;margin-right:5px;background:var(--dot)}
+.pbuild{--dot:#c04c06}.puse{--dot:#007663}.pboth{--dot:#37468e}
+#permTools .pMissing{display:flex;flex:1 0 100%;gap:7px;align-items:center;padding:3px 7px;min-height:30px;font-size:13px;font-weight:600;cursor:pointer;background:#f3f5fa;border-radius:6px}
+.pMissing input{width:17px;height:17px;margin:0;accent-color:#5143cc}
+#permTools .pMissing:has(:checked){background:#e8e6ff;color:#352995}
+#pm.permon:not(.show-legend) #leg{display:none}
+#pm.permon #legendToggle{display:block}
+#pm.permon #leg{max-height:calc(100% - 65px);overflow:auto}
+.pmark{display:grid!important;place-items:center;background:var(--dot);border-radius:50%;border:2px solid white;color:white;font:700 12px/1 system-ui;box-shadow:0 1px 5px #112c4d55;cursor:pointer}
+.pmark.solo:after{content:'';width:6px;height:6px;border-radius:50%;background:white}
+#m{background:#edf1f6}
+.permoffline{position:absolute;bottom:20px;right:5px;color:#23486b;background:#fffe;border-radius:6px;padding:4px 8px;z-index:742;font-size:11px;max-width:80%}
+.pmark:hover,.pmark:focus{outline:3px solid #252269;outline-offset:1px}
+#pl:has(#permDetail:not([hidden])) :is(#listv,#card){display:none!important}
+#permDetail,.preverse{overflow-wrap:anywhere;line-height:1.45}
+#permDetail .pwrap{padding:12px}
+#permDetail h2{font-size:17px;line-height:1.25;margin:8px 0}
+#permDetail h3{margin:14px 0 4px;font-size:14px}
+#permDetail p{margin:6px 0}
+#permDetail .lh{justify-content:space-between;flex-wrap:wrap}
+#permDetail .pfilters{display:grid;gap:6px;margin:10px 0}
+#permDetail .pfilters>*{width:100%}
+.pitem{display:block;width:100%;border:1px solid #dae2ec;border-radius:10px;text-align:left;background:white;color:var(--ink);font:inherit;margin:7px 0;padding:9px 10px;overflow-wrap:anywhere;cursor:pointer}
+.pitem:hover,.pitem:focus{border-color:#6055dd;background:#f6f5ff}
+.pitem small,.pnote{display:block;color:#52637b;font-size:12px;margin:4px 0}
+.pitem .ptype{font-weight:650;display:block}
+.pitem .ptag{font-size:11px;padding:2px 6px;margin-top:3px}
+#permDetail .pblock{background:#f2f6fb;border-radius:8px;margin:10px 0;padding:9px}
+#permDetail a,.preverse .lnk{color:#4438b8;text-decoration:underline}
+.preverse{margin:10px 0;background:#f3f2ff;padding:7px 9px;border-radius:8px}
+#permDetail button.lnk,.preverse button{min-height:32px}
+#permDetail button:focus-visible,#permTools :focus-visible,.permitswitch:focus-within{outline:2px solid #4438b8;outline-offset:1px}
+@container(max-width:440px){
+ .map-tools{gap:3px;max-width:calc(100% - 56px)}
+ .map-tools .map-tool{font-size:12px;min-height:37px;padding:0 6px}
+}
+@container(max-width:359px){
+ #pm .map-tools .map-tool{font-size:11px;padding:0 4px}
+}
+body{grid-template-rows:auto auto auto auto minmax(0,1fr) auto}
+header[role=banner]{padding:0 10px;display:block}
+header[role=banner] nav.hub{display:flex;align-items:center;gap:4px;white-space:nowrap;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:thin;padding:5px 0}
+.hub>*{flex:none}
+.hub h1{font-size:15px;line-height:1.2}
+.hub a,.hub #registryOpen{display:inline-flex;align-items:center;min-height:32px;font:inherit;color:#22395b;background:transparent;border:0;text-decoration:none;padding:5px 9px;border-radius:7px;cursor:pointer}
+.hub h1 a{font-weight:750;color:#3727a4;background:#efedff}
+.hub a:hover,.hub #registryOpen:hover{color:#3020a5;background:#f0eeff}
+.hub .subscribe{color:#075e94;font-weight:650}
+.hub .trial{margin-left:auto}
+#now{padding-block:3px}
+#now .b{min-height:25px;padding:2px 10px}
+#bar{padding-block:5px}
+.chips:empty{display:none}
+#primaryLayers{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+#permBox{margin:8px 8px 0;padding:0;border:0;border-radius:0}
+#permBox:has(#permToggle:checked){border-bottom:1px solid #e1e6f0}
+#permBox:empty,#quickSlot:empty{height:0}
+#primaryLayers label,#onlyHear{flex:1 1 43%;display:flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;border:1px solid #d3dbeb;color:var(--ink);border-radius:8px;min-height:37px;font-size:13px;font-weight:650;background:white;white-space:nowrap}
+#primaryLayers input{width:18px;height:18px;accent-color:#5142c5;margin:0}
+#primaryLayers label:has(:checked){background:#edebff;border-color:#938be1;color:#352995}
+#primaryLayers .permitSwitch:has(:checked){color:#863a0d;background:#fff2e7;border-color:#eda968}
+#primaryLayers #permToggle{accent-color:#b74607}
+#onlyHear{color:#4235a4;font-weight:600;flex-basis:100%;min-height:30px}
+#onlyHear[hidden]{display:none}
+#quickSlot:not(:empty){padding:4px 8px;background:#fff;border-bottom:1px solid #dee4ee}
+#quickSlot #primaryLayers{flex-wrap:nowrap;max-width:660px;margin:auto}
+#quickSlot #primaryLayers>*{font-size:12px;flex:1 1 auto;padding:3px 6px;min-height:34px}
+#moreLayers{margin:4px 8px 7px;border:1px solid #dce3ee;border-radius:8px}
+#moreLayers summary{cursor:pointer;padding:9px;font-weight:600;color:#4438b8}
+#moreLayers .kpis{padding:0 6px 6px}
+#permTools:not([hidden]){padding:6px 0 8px}
+#permTools #permObject{flex-basis:100%;font-size:13px}
+#permTools #permLaw{margin:5px 0}
+#permTools .pkey{justify-content:space-between}
+#permTools .pkey b{font-size:12px}
+#pm:not(.show-legend) #leg,#pm:not(.show-opinions) #strip{display:none!important}
+#pm #legendToggle{display:block}
+#strip,#pm #leg2{top:48px}
+.hpin{display:grid!important;place-items:center;background:#4636bd;color:white;font:700 12px/1 system-ui;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 5px #1f165a55}
+.hpin.one:after{content:'';border-radius:50%;background:white;width:5px;height:5px}
+.hpin:hover,.hpin:focus-visible{background:#211675;outline:2px solid #8378fd}
+.hpin.active{background:#08775c}
+#emptyLayer{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:710;background:white;box-shadow:0 1px 12px #20334b27;color:#352995;border:1px solid #d3dbeb;padding:10px 14px;font-weight:600;border-radius:10px;cursor:pointer}
+#permDetail .objectInfo{background:#f1f5fb;border-radius:8px;padding:10px;margin:9px 0}
+.objectInfo strong{font-size:15px}
+.pitem .objectLine{display:block;margin:4px 0}
+#permDetail .sourceType{font-weight:600;color:#465879;display:block}
+#permDetail .objectInfo a{display:inline-block;margin-top:5px}
+#permDetail .contextNote{color:#465879;font-size:12px}
+#permBox:has(#permTools[hidden]):not(:has(#primaryLayers)){display:none}
+#main.hearOff #metricTiles,#main.hearOff .metric-note,#main.hearOff .breakdown,#main.hearOff #charts{display:none!important}
+#main.hearOff #listv,#main.hearOff #card{display:none!important}
+#main.hearOff #opinionsToggle,#main.hearOff #strip{display:none!important}
+#main.hearOff #pl:has(#permDetail[hidden])::before{display:block;padding:18px;content:"Слушания выключены. Выберите слой на карте."}
+@media(max-width:940px){
+ header[role=banner]{padding:0 6px}
+ header[role=banner] nav.hub{padding:2px 0;gap:1px;scrollbar-width:none}
+ .hub h1{font-size:13px}
+ .hub a,.hub #registryOpen{font-size:12px;padding:4px 7px;min-height:34px}
+ #bar{padding:4px 8px;gap:4px 6px}
+ #bar #fq,#bar #fd,#bar #ft{min-height:34px;height:34px;padding-block:2px}
+ #bar .bar-end{justify-content:center}
+ #now{font-size:12px;justify-content:space-between;padding:3px 8px}
+ #now .b{min-height:28px}
+ #permTools select,#permList{min-height:40px}
+ #mtabs button{font-size:13px}
+}
+@media(max-width:410px){
+ #quickSlot #primaryLayers{gap:3px}
+ #quickSlot #primaryLayers>*{font-size:11.5px;padding:2px 3px;gap:4px}
+ #quickSlot #primaryLayers input{width:15px;height:15px}
+}
+@media(max-width:940px) and (max-height:530px){
+ #now{display:none}
+ body{grid-template-rows:auto auto auto minmax(0,1fr) auto}
+ #bar{display:flex;flex-wrap:nowrap}
+ #bar #fd,#bar #fq{width:40%;min-width:0}
+}
+#extraSwitch{grid-column:1/-1;cursor:pointer;justify-content:flex-start;gap:7px}
+#extraSwitch input{width:20px;height:20px;accent-color:#5142c5}
+#listv .lh{flex-wrap:wrap;gap:6px}
+#lc{white-space:nowrap;flex-shrink:0}
+#listv .lh #shareList{font-size:12px}
+#listv .lh #so{min-width:0;max-width:31%}
+#kpis #metricTiles .kpi:last-child:nth-child(odd){grid-column:1/-1}
+#permDetail .regWarning{padding:7px;border-radius:6px;color:#723c0b;background:#fff2cf;font-size:13px}
+#permDetail .objectInfo,#permRows .pitem{overflow-wrap:anywhere}
+.pzzResult{background:#f6f7ff;border-left:3px solid #5548c9;padding:10px 12px;margin:12px 0;overflow-wrap:anywhere}
+.pzzResult h3{margin:0 0 7px}.pzzResult details,.measures{margin-top:10px}.measures{background:white;border-radius:8px;padding:10px}
+.pzzResult summary,#samePermit summary{cursor:pointer;color:#3934a8;font-weight:600}
+#permLaw{max-width:100%}
+
+
+
+
+#permitLoad{font-size:13px;margin:6px;color:#394776}
+#permitLoad[hidden]{display:none}
+#storyLevel{width:100%;margin:4px 0 10px}
+#permDetail .storyCard{border-left:3px solid #6c64ce;padding:12px;margin:12px 0}
+#permDetail .storyCard h3{margin:4px 0;font-size:16px}
+#permDetail .storyCard p{margin:6px 0}
+#permDetail .storyCard[data-level="address"]{border-left-color:#b26c22}
+#permDetail .storyCard[data-level="auto"]{border-left-color:#64748b}

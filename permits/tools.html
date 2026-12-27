@@ -1,0 +1,27 @@
+<div id="permBox">
+<div id="primaryLayers" role="group" aria-label="Слои карты">
+ <label class="hearSwitch"><input type="checkbox" id="hearToggle" checked>Слушания</label>
+ <label class="permitSwitch"><input type="checkbox" id="permToggle" aria-controls="permTools">Разрешения</label>
+ <button type="button" id="onlyHear" title="Все слушания за все годы, без дополнительных слоёв">Только слушания</button>
+</div>
+<div role="status" id="permitLoad" hidden></div><div id="permTools" hidden>
+  <div class="pkey"><b>Разрешения за 2006–2026 годы</b></div>
+  <select id="permYear" aria-label="Год разрешения"><option value="">Все годы</option></select>
+  <select id="permKind" aria-label="Вид разрешения"><option value="">Оба вида</option><option value="0">Стройка</option><option value="1">Ввод</option></select>
+  <button type="button" id="permList" title="Открыть список и поиск по разрешениям">Записей <b id="permCount"></b></button>
+  <div id="geoCount" class="pnote"></div>
+  <select id="historyFilter" aria-label="Архив и география" style="flex-basis:100%"><option value="">Все источники</option><option value="city">Архив мэрии</option><option value="linked">Есть связь с картой</option><option value="located">С координатами</option><option value="unplaced">Без координат</option><option value="cases">Записи по историям участков</option></select>
+  <button id="storyBtn" type="button" class="lnk" style="width:100%;padding:6px;border:1px solid #cbc6fb;background:#f3f1ff;border-radius:6px">Нежилые участки и жильё</button>
+  <label class="pMissing" title="Нет совпадения с карточками по ссылке, кадастровому номеру или территории. Слушания могли проводиться."><input type="checkbox" id="permMissing">Нет связи с картой слушаний</label>
+  <select id="permObject" aria-label="Сведения об объекте"><option value="">Любые сведения об объекте</option><option value="named">Объект установлен</option><option value="full">Есть полное разрешение PDF</option><option value="check">Нужна сверка</option><option value="plan">Есть сведения из планировки</option><option value="unknown">Без названия и совпадений</option></select>
+  <details id="auditBlock"><summary>ПЗЗ, этажность и слушания</summary>
+  <select id="permLaw" aria-describedby="lawHelp"><option value="">Все результаты проверки</option><optgroup label="575 записей с названием объекта"><option value="pzz">Все проверенные по ПЗЗ</option><option value="priority">В первую очередь</option><option value="dimensions">Этажи и процент застройки</option><option value="conditions">Возможен условный вид</option><option value="primary">Код в основных видах</option><option value="archive">Изменения перечня</option><option value="boundaries">Уточнить границы</option><option value="floor">Нужна этажность</option><option value="use">Уточнить назначение</option><option value="linear">Проверить планировку</option></optgroup><optgroup label="Проверка 840 записей по актам"><option value="hearings">Обязательные слушания по проекту</option><option value="discussion">Общественные обсуждения</option><option value="review">Нужна проверка</option><option value="unknown">Недостаточно данных</option></optgroup></select>
+  <div class="pnote" id="lawHelp">Проверены 840 записей без связи с картой. Выбор включит фильтр по стройкам из этой группы.</div>
+  <details><summary>Когда нужны слушания</summary>
+  <p>Выдача разрешения на строительство сама по себе не требует слушаний по <a href="https://www.consultant.ru/document/cons_doc_LAW_51040/570afc6feff03328459242886307d6aebe1ccb6b/" target="_blank" rel="noopener">ст. 51 ГрК РФ</a>.</p>
+  <p>Для изменения правил землепользования и застройки в Ярославле предусмотрены публичные слушания. Для условно разрешённого использования до реформы 2018 года проводили слушания, позднее город выбрал общественные обсуждения. Для отдельных проектов, в том числе при комплексном развитии территории, предусмотрены исключения. Важна редакция норм на дату решения.</p>
+  <p>В группы слушаний и обсуждений вошли проекты, где участок указан в материалах, а итоговый акт ссылается на протокол и заключение до даты записи. Совпадение участка не доказывает, что решение требовалось для этой стройки.</p>
+  <a href="https://base.garant.ru/24530919/" target="_blank" rel="noopener">Порядок Ярославля № 135</a> · <a href="https://base.garant.ru/24542228/" target="_blank" rel="noopener">Изменения 2018 года</a></details></details>
+  <div class="pkey"><span class="pbuild">Стройка</span><span class="puse">Ввод</span><span class="pboth">Оба вида</span></div>
+</div>
+</div>
