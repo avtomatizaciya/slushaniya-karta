@@ -61,7 +61,39 @@ def index(cards,docs):
   else:groups[key][-1].append(item[0])
  return list(groups.values())
 
-def build(out,cards):
+import local_area
+def resident_options(rep):
+ rep("breakdown.value=innerWidth<=940?'':'district';","breakdown.value='district';")
+ rep("function flt(except){const q=F.q.trim().toLowerCase();",r"""function cleanAddress(x){return x.toLowerCase().replace(/ё/g,'е').replace(/[^а-яa-z0-9]+/g,' ').trim().split(' ').filter(x=>!['ул','улица','дом','д','г','ярославль'].includes(x)).join(' ')}
+function flt(except){const q=cleanAddress(F.q);""")
+ rep("if(q&&![d.plain,d.title,d.addr,d.init,...(d.aliases||[])].join(' ').toLowerCase().includes(q))","if(q&&!cleanAddress([d.plain,d.title,d.addr,d.init,d.cad,...(d.aliases||[])].join(' ')).includes(q))")
+ rep('id="quickSlot"','id="quickSlot" hidden')
+ rep('function sync(){ctrls();const l=flt();','function sync(){ctrls();const l=flt();window.uxRefresh?.(l);')
+ rep("function setPanel(id){","function setPanel(id){window.uxTab?.(id);")
+ rep("label:'Меняют вид'","label:'Смена вида использования'")
+ rep("label:'Рекомендован отказ'","label:'Рекомендовали отказать¹'")
+ rep("const metricByKey=new Map", """metrics.push({key:'decisions',label:'С решением в карточке',match:d=>!!d.decision?.status,tip:'Есть отдельное описание решения по проекту'});
+metrics.sort((a,b)=>['hearings','documents','residents','commented','remarks','change','decisions','refused'].indexOf(a.key)-['hearings','documents','residents','commented','remarks','change','decisions','refused'].indexOf(b.key));
+const actGroups=[
+ ['accepted','Утвердили или разрешили',/^(Мэрия (утвердила|разрешила|выдала разрешение|предоставила разрешение)|Муниципалитет утвердил)/i],
+ ['denied','Отказали или отклонили',/^Мэрия (отказала|отклонила)/i],
+ ['amended','Внесли изменения',/^Мэрия изменила/i]
+];
+metrics.push(...actGroups.map(([key,label,re])=>({key,label,match:d=>re.test(d.decision?.status||'')})),
+ {key:'otherDecision',label:'Иные формулировки',match:d=>!!d.decision?.status&&!actGroups.some(([,,re])=>re.test(d.decision.status))});
+const metricByKey=new Map""")
+ rep("$('metricTiles').innerHTML=metrics.map(metric=>{","$('metricTiles').innerHTML=metrics.map((metric,i)=>{")
+ rep('return `<button class="kpi" data-metric=', 'return (i===8?\'<strong class="decHeading">Решения по тексту карточек</strong><small class="decHeading">Группировка по первой фразе. Позднейшие изменения и обжалования смотрите в документе.</small>\':\'\')+`<button class="kpi" data-metric=')
+
+ rep("if(!available(d))return false;", "if(!available(d)||window.inStudyArea?.(d)===false)return false;")
+ rep("url.hash = params.toString();", """if(window.areaParameter)window.areaParameter(params,forSharing);
+ url.hash = params.toString();""")
+ rep("window.permitLayer?.attach(selected);","window.permitLayer?.attach(selected);window.areaTimeline?.(selected);")
+ rep("function restoreLocation() {", "function restoreLocation() {window.restoreStudyArea?.();")
+ rep("if(record.lat!=null && mk[record.id])", "if(record.lat!=null)")
+
+
+def build(out,cards,page):
  docs=json.loads(read(assets/'records.json'))
  assert len(docs)==len({d['reg'] for d in docs}) and any(x['date'].startswith('2006')for x in docs)
  stories=index(cards,docs)
@@ -69,7 +101,7 @@ def build(out,cards):
  name='permits-'+hashlib.sha256(content).hexdigest()[:14]+'.json'
  (out/name).write_bytes(content)
  print('permits',len(docs),'linked',sum(bool(x['hits'])for x in docs),'stories',[x[0]for x in stories])
- page=read(out/'index.html')
+
  def replace(a,b):
   nonlocal page
   if page.count(a)!=1:raise ValueError('Template anchor: '+a[:90])
@@ -121,7 +153,12 @@ def build(out,cards):
  # The map keeps bottom tabs up to 940px, including tablets.
  page=page.replace("section{position:fixed;bottom:14px;left:14px;z-index:2147483645;",
                    "section{position:fixed;bottom:var(--metric-bottom,14px);left:14px;z-index:2147483645;")
- replace('</head>','<style>'+read(assets/'layer.css')+'</style></head>')
+ resident_options(replace)
+ replace('</head>','<style>'+read(assets/'layer.css')+read(assets/'residents.css')+'</style></head>')
  js=read(assets/'layer.js').replace('__ARCHIVE_FILE__',name).replace('__STORIES__',encode(stories))
+ js+='\n;'+read(assets/'residents.js').replace('__HOUSES__',encode(local_area.homes()))
  replace('</body>','<script>\n'+js+'\n</script></body>')
- (out/'index.html').write_text(page,encoding='utf-8')
+ from tempfile import NamedTemporaryFile
+ with NamedTemporaryFile(dir=out,encoding='utf-8',mode='w',delete=False) as tmp:
+  tmp.write(page)
+ Path(tmp.name).replace(out/'index.html')

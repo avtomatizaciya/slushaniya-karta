@@ -5,7 +5,7 @@ const docs=[],cards=new Map(D.map(c=>[c.id,c])),backrefs=new Map();
 const toggle=$('permToggle'),tray=$('permTools'),year=$('permYear'),kind=$('permKind'),detail=$('permDetail');
 const missing=$('permMissing');
 const labels=['Строительство','Ввод в эксплуатацию'],styles=['pbuild','puse'],colors=['#c04c06','#007663'];
-const fmtN=n=>n.toLocaleString('ru-RU'),norm=s=>s.toLowerCase().replace(/\s/g,'');
+const fmtN=n=>n.toLocaleString('ru-RU'),norm=s=>s.toLowerCase().replace(/ё/g,'е').replace(/земельный\s+участок\s*№?/g,'').replace(/(?:^|\s)(?:дом|д\.|ул\.|улица)\s+(?=\S)/g,' ').replace(/[\s,.]/g,'');
 const mapUrl='https://avtomatizaciya.github.io/slushaniya-karta/?id=';
 const hear=$('hearToggle'),objFilter=$('permObject'),only=$('onlyHear'),switches=$('primaryLayers');
 const empty=document.createElement('button');empty.id='emptyLayer';empty.textContent='Показать слушания';empty.hidden=true;$('pm').append(empty);
@@ -25,8 +25,7 @@ m.eachLayer(l=>{if(l instanceof L.TileLayer)l.on('load',()=>{
 })});
 const fitHearing=()=>{touched=false;setPanel('pm');m.invalidateSize({pan:false});m.fitBounds(CITY,{animate:false})};
 function positionSwitches(){
- const compact=innerWidth<=940||$('main').classList.contains('no-stats');
- const host=compact?$('quickSlot'):$('permBox');
+ const host=$('permBox');
  if(switches.parentNode!==host)host.prepend(switches);
 }
 positionSwitches();
@@ -66,6 +65,7 @@ function storyList(activate=true,group=""){
  let html='<div class="lh"><button class="lnk" data-action="all">Все разрешения</button><button class="lnk" data-action="map">На карту</button></div><div class="pwrap"><h2>Как менялось назначение земли</h2><p>Проверяем, где после нежилого использования обсуждали жильё. Разрешение на вид использования не означает выдачу разрешения на строительство. Условия выкупа земли проверяются отдельно.</p><select aria-label="Основание отбора" id="storyLevel"><option value="">Все основания</option><option value="use">Известно прежнее назначение</option><option value="address">Только адресный ориентир</option></select><div id="storyTotal" class="pnote"></div>';
  for(const [id,title,change,note,level,earlier,other] of stories){
  if(group&&level!==group)continue;
+  if(window.inStudyArea?.(cards.get(id))===false)continue;
  const a=cards.get(id);if(!a)continue;
  const choices=new Map();
  for(const d of collapsed([id,...other].flatMap(k=>backrefs.get(k)||[]))){
@@ -95,7 +95,7 @@ function status(){
  $('main').classList.toggle('hearOff',!anyH());
  if(!anyH())$('cnt').textContent=toggle.checked?'Разрешения · '+$('permCount').textContent:'Слои выключены';
  else $('cnt').textContent=(extraActs.checked?'Записи':'Слушания')+' · '+flt().length+' из '+D.filter(available).length;
- $('fq').placeholder=anyH()?'Улица, адрес или название':'Искать слушания';
+ $('fq').placeholder=anyH()?'Улица, дом или кадастр':'Искать слушания';
  only.hidden=hear.checked&&!toggle.checked&&!flags().length&&!SHOWOP&&!Object.values(F).some(Boolean);
  empty.hidden=anyH()||toggle.checked;
 }
@@ -118,6 +118,8 @@ function forgetPermits(){
  history.replaceState(null,'',url);
 }
 function returnToHear(){
+ $('usageFilter').value=$('placeFilter').value='';
+ window.clearStudy?.(false);
  forgetPermits();
  dismiss();toggle.checked=false;hear.checked=true;missing.checked=false;
  year.value=kind.value=law.value=objFilter.value=historyFilter.value='';
@@ -361,7 +363,7 @@ function sourceInfo(d){
 function lawOptions(){
  for(const opt of law.options)if(opt.value){
   opt.dataset.caption??=opt.textContent;
-  opt.textContent=opt.dataset.caption+' · '+docs.filter(d=>passesLaw(d,opt.value)&&(!year.value||(year.value==='unknown'?!d.date:d.date.startsWith(year.value)))).length;
+  opt.textContent=opt.dataset.caption+' · '+docs.filter(d=>window.inStudyArea?.(d)!==false&&passesLaw(d,opt.value)&&(!year.value||(year.value==='unknown'?!d.date:d.date.startsWith(year.value)))).length;
  }
  $('lawHelp').textContent=help[law.value]||'Фильтр охватывает 840 записей о строительстве без связи с исходной картой.';
 }
@@ -376,7 +378,8 @@ for(const y of new Set(docs.map(d=>d.date.slice(0,4))))year.add(new Option(y||'�
 }
 let visible=[],chosen=null,scope=null,term='',mode='',view='',page=0;
 function filtered(){
- return docs.filter(d=>historyMatch(d)&&objectMatch(d.info)&&(!law.value||passesLaw(d,law.value))&&(!missing.checked||!d.hits.length)&&
+ return docs.filter(d=>(!$('usageFilter').value||window.permitUse(d)===$('usageFilter').value)&&
+  (!$('placeFilter').value||window.permitPlace(d)===$('placeFilter').value)&&window.inStudyArea?.(d)!==false&&historyMatch(d)&&objectMatch(d.info)&&(!law.value||passesLaw(d,law.value))&&(!missing.checked||!d.hits.length)&&
   (!year.value||(year.value==='unknown'?!d.date:d.date.startsWith(year.value)))&&(!kind.value||String(d.kind)===kind.value));
 }
 function draw(){
@@ -414,7 +417,7 @@ function draw(){
  }
 }
 function attach(card){
- const matches=backrefs.get(card.id)||[];
+ const matches=(backrefs.get(card.id)||[]).filter(d=>window.inStudyArea?.(d)!==false);
  const box=$('card').querySelector('.cd')||$('card');
  box.querySelector('.preverse')?.remove();
  if(!loaded||!toggle.checked||missing.checked||(!matches.length&&!caseIds.has(card.id)))return;
@@ -472,7 +475,7 @@ function update(){
  [areas,markers,selected,related].forEach(g=>on?g.addTo(m):g.remove());
  if(!on){dismiss();scope=null;term='';mode='';markers.clearLayers();areas.clearLayers()}
  else {
-  if(!touched){
+  if(!touched&&!window.activeStudy){
    needsFit=true;
    if($('m').clientHeight>150)fitVisible();
   }
@@ -578,7 +581,7 @@ detail.addEventListener('click',e=>{
  case 'back':selected.clearLayers();chosen=null;showList();break;
  case 'all':listOf(null);break;
  case 'showMatched':missing.checked=false;law.value='';update();break;
- case 'reset':missing.checked=false;year.value=kind.value=law.value=objFilter.value=historyFilter.value=mode=term='';page=0;update();showList();break;
+ case 'reset':$('usageFilter').value=$('placeFilter').value='';missing.checked=false;year.value=kind.value=law.value=objFilter.value=historyFilter.value=mode=term='';page=0;update();showList();break;
  case 'prev':case 'next':page+=b.dataset.action==='prev'?-1:1;fillList();$('pl').scrollTop=0;break;
  }
 });
@@ -592,7 +595,7 @@ toggle.onchange=async()=>{
  else if(!anyH())listOf(null,'',false);
  if(innerWidth<=940&&toggle.checked&&$('pc').classList.contains('on'))$('pc').scrollTop=0;
 };
-objFilter.onchange=()=>{touched=false;update()};
+$('usageFilter').onchange=$('placeFilter').onchange=objFilter.onchange=()=>{touched=false;update()};
 year.onchange=()=>{if(law.value)touched=false;update()};
 kind.onchange=()=>{if(kind.value!=='0')law.value='';update()};
 law.onchange=()=>{
@@ -614,7 +617,33 @@ m.on('moveend resize',()=>{if(toggle.checked)draw()});
 // Returning from the mobile controls may leave Leaflet at the same size.
 // In that case there is no resize event to repopulate the cleared markers.
 new ResizeObserver(()=>{if(toggle.checked&&$('m').clientWidth){m.invalidateSize({pan:false});draw()}}).observe($('m'));
-window.permitLayer={dismiss,attach,refresh:()=>{if(view!=='stories')update()}};
+window.permitLayer={dismiss,attach,
+ async data(){
+  if(!await ensureArchive())throw Error('Не удалось получить архив. Повторите попытку.');
+  return collapsed(docs);
+ },
+ title:subject,
+ async results(q='',filters={}){
+  $('usageFilter').value=filters.usage||'';
+  $('placeFilter').value=filters.place||'';
+  year.value=kind.value=law.value=objFilter.value=historyFilter.value='';
+  missing.checked=false;
+  toggle.checked=true;
+  await toggle.onchange();
+  if(!toggle.checked||!loaded)return;
+  year.value=filters.year||'';kind.value=filters.kind??'';
+  historyFilter.value=filters.source||'';
+  missing.checked=!!filters.missing;
+  if(filters.law){law.value=filters.law;kind.value='0';missing.checked=true}
+  update();listOf(null,'',true);
+  $('permQuery').value=q;term=q;fillList();
+ },
+ async event(reg){
+   if(!await ensureArchive())return;
+   if(!toggle.checked){toggle.checked=true;await toggle.onchange()}
+   const d=byReg.get(reg);if(d)pick(d);
+ },
+refresh:()=>{if(view!=='stories')update()}};
 const params=new URLSearchParams(location.search),preset=params.get('permits');
 async function launch(){
  if(!preset&&!params.has('permit')){setHear();update();return}

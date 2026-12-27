@@ -1,0 +1,119 @@
+
+body{--a:#3734b9;--line:#dce1ec;background:#f2f4f9;font-family:Segoe UI,Arial,sans-serif;grid-template-rows:auto auto auto minmax(0,1fr) auto}
+#quickSlot{display:none!important}
+header[role=banner] nav.hub{padding:5px 0;gap:6px;overflow:visible}
+.hub .subscribe,.hub .subscribe:hover{margin-left:auto;background:#3734b9;color:white;font-size:14px;min-height:36px;padding:0 12px;border-radius:10px}
+.hub h1 a{background:transparent;font-size:17px;color:#192342;padding-left:4px;letter-spacing:-.4px}
+#now{display:flex;align-items:center;justify-content:center;gap:12px;background:#dff7ef;color:#075943;padding:6px;font-size:14px}
+#now .b{border:0;background:#fff;color:#005b45;font-weight:bold}
+#bar{padding:9px 12px}#bar #fq,#bar #fd,#bar #ft{height:40px;border-radius:10px;font-size:14px}
+#bar #ft{background:#eeedff;color:#3726b8;border-color:#e1ddfe}
+#fq{width:clamp(280px,36vw,610px)}
+#uxTabs{display:flex;background:#f1f3f8;border-radius:11px;padding:4px;margin:12px}
+#uxTabs button,#uxMore,#uxNav button,#uxNav a,#moreLayers>summary{cursor:pointer;border:none;background:none;color:#40506d;min-height:40px;font:600 14px Segoe UI,Arial;text-decoration:none}
+#uxTabs button{flex:1}
+#uxTabs .sel{background:#fff;box-shadow:0 1px 5px #14265019;border-radius:8px;color:#3630bd}
+#uxMore{display:none}#uxNav{position:fixed;top:51px;right:9px;background:white;z-index:3000;padding:10px;box-shadow:0 6px 40px #131c4325;border:1px solid #dae1ed;border-radius:14px}
+#uxNav>*{display:block;text-align:left;padding:10px}
+#pc:not(.statView) :is(#kpis,.metric-note,.breakdown,#charts,#uxStats),#pc.statView :is(#moreLayers,#permBox){display:none!important}
+#pc{overflow:auto}#moreLayers{border:0;margin:6px}#moreLayers .kpis{grid-template-columns:1fr}
+#moreLayers .kpi{font-size:14px;line-height:1.35;min-height:44px;background:white;border-width:0 0 1px;border-radius:0;padding:9px 5px}
+#pc #permBox{margin:0 5px}
+#uxStats{padding:0 14px;font-size:14px;line-height:1.4;color:#52617d}
+#uxStats b{font-size:24px;color:#152743}
+#pc #kpis{padding:10px 12px;gap:7px}
+#pc #kpis .kpi{display:grid;grid-template-columns:1fr;text-align:left;justify-items:start;padding:9px 12px;border:1px solid #dfe4f2;background:#f7f8fe;gap:3px;border-radius:12px;font-size:13px}
+#pc #kpis .kpi b{font-size:22px}#pc #kpis .kpi[aria-pressed=true]{background:#e2e0ff;border-color:#625adb}
+#pc .metric-note{margin:0 14px;font-size:13px}
+#charts{padding:5px 10px}#charts .bar2{min-height:34px}
+#uxResults{margin:10px 8px;padding:12px;border-radius:12px;background:#f1f5ff;font-size:14px;line-height:1.45}
+#uxResults button{color:#3028a2;font-size:14px;font-weight:bold;cursor:pointer;background:white;border:1px solid #ced5ed;padding:8px 10px;border-radius:8px;margin-top:8px}
+#uxNav[hidden],#uxResults[hidden]{display:none}
+#pl .it{padding:13px 10px}#pl .it .t{font-size:15px;line-height:1.4}
+#mtabs{grid-template-columns:repeat(4,1fr)}#mtabs button{font-size:14px;min-height:52px;color:#59627e}#mtabs button.on{background:#f0efff;color:#3531b3}
+#mtabs button.on:after{content:none}
+@media(max-width:940px){
+ #main{padding:0}#main>.panel{border-radius:0;border-left:0;border-right:0}
+ #bar{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:7px 10px}
+ #bar #fd,#bar .bar-end{display:none}
+ #bar #fq{width:100%;font-size:16px;min-width:0}
+ #bar #ft{padding:0 12px}
+ #bar #chips{grid-column:1/-1}
+ #uxMore{display:inline-block;font-size:21px;padding:0 8px}
+ header[role=banner] nav.hub{gap:2px;padding:3px 1px}
+ .hub .subscribe{font-size:13px;padding:0 9px}
+ .hub h1 a{font-size:clamp(13px,4vw,16px);padding-right:0}
+ #now{justify-content:space-between;font-size:13px;padding:5px 10px;gap:6px}
+ #now .b{min-height:32px;padding:0 10px}
+ #uxTabs{display:none}
+ #uxStats{padding-top:14px}
+ #pc #permBox{padding-top:14px}
+ #pc #fd{width:100%;height:42px;border-radius:10px;border:1px solid #cccfe1;background:white;padding:5px 9px;font-size:15px}
+ #legendToggle,#opinionsToggle{min-height:36px}
+}
+
+#nearDialog{width:min(485px,95vw);max-height:88dvh;overflow:auto;box-sizing:border-box;padding:20px;border:0;border-radius:20px;color:#18294b;box-shadow:0 12px 64px #16233435}
+#nearDialog::backdrop{background:#15244670}
+#nearDialog h2{margin:0 0 15px;font-size:21px}
+#nearDialog :is(input,select),#permitBoard select{color:#19315c;background:white;width:100%;border:1px solid #c8d0e4;border-radius:9px;font:inherit;font-size:16px;padding:10px;box-sizing:border-box}
+#nearDialog button,#zoneTag button,#bar #nearOpen,#toolsArea button,#zoneTag a,#nearDialog a,.areaAction{display:inline-flex;align-items:center;justify-content:center;min-height:38px;cursor:pointer;background:#eeedff;color:#3734b9;border:none;font:600 14px/1.26 Segoe UI,Arial;border-radius:9px;padding:6px 10px;text-decoration:none}
+#nearDialog button:disabled{color:#7b8290;cursor:default}
+#nearDialog [hidden],#toolsArea [hidden],#zoneTag[hidden]{display:none}
+#nearDialog label{display:block;font-weight:600;margin:12px 0 6px}
+#nearDialog #homeOptions{max-height:24vh;overflow:auto}
+#homeOptions button{width:100%;text-align:left;justify-content:start;background:white;border-bottom:1px solid #edf0f7}
+#homeOptions button:hover,#homeOptions button:focus{background:#edf0ff}
+#nearDialog #applyHome,#bar #nearOpen,#zoneTag a{background:#3734b9;color:#fff}
+#nearDialog p,#toolsArea p{color:#536381;font-size:13px;line-height:1.45}
+#nearDialog .range{display:flex;gap:4px;margin:10px 0}
+#nearDialog .range button{flex:1}
+#nearDialog .range [aria-pressed=true]{color:white;background:#312e96}
+#zoneTag{width:100%;display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:14px;color:#192342}
+#zoneTag b{margin-right:auto}#zoneTag button,#zoneTag a{font-size:13px;min-height:32px}
+#toolsArea{padding:10px 12px;line-height:1.45}
+#toolsArea h3{margin:12px 0 6px}
+#toolsArea button{margin:2px 0;font-size:13px;justify-content:space-between}
+#toolsArea .row{display:flex;gap:6px;flex-wrap:wrap}
+#toolsArea .row>*{flex:1}
+#toolsArea .wide{width:100%;text-align:left}
+#pc:not(.statView) #toolsArea{display:none}
+#pc.statView #uxStats{display:block}
+#statsToggle{font-size:13px}
+#uxNav #registryOpen{display:block}
+#nearDialog small{display:block;color:#596b85}
+#pc.statView #charts .bar2{min-height:38px}
+#uxNav{max-height:70vh;overflow:auto}
+#pc #kpis .kpi{line-height:1.24}
+#nearOpen{white-space:nowrap}
+#card .areaAction{margin:8px 0}
+@media(max-width:940px){
+ #bar{grid-template-columns:minmax(0,1fr) auto auto}
+ #bar #nearOpen{grid-column:2;grid-row:1}
+ #bar #ft{grid-column:3;grid-row:1}
+ #bar #nearOpen,#bar #ft{font-size:13px;padding:4px 8px;min-height:40px}
+ #bar #chips,#zoneTag{grid-column:1/-1}
+ #zoneTag b{max-width:100%;overflow-wrap:anywhere;font-size:13px}
+ #zoneTag{gap:4px}
+ #zoneTag button,#zoneTag a{font-size:12px;padding:4px 7px}
+ #zoneTag #goNearby{display:none}
+ #pc #fd{margin-bottom:6px}
+ #mtabs button{font-size:clamp(11px,3.5vw,14px);padding:10px 1px}
+ #mtabs{padding-bottom:env(safe-area-inset-bottom,0px)}
+ #nearDialog{padding:16px}
+}
+@media(max-height:530px) and (max-width:940px){body{grid-template-rows:auto auto minmax(0,1fr) auto}#now{display:none}}
+@media(max-width:360px){#bar{padding:6px 4px;gap:4px}#bar #ft,#bar #nearOpen{padding:3px 6px}.hub .subscribe{font-size:12px;padding:0 6px}}
+
+.decHeading{grid-column:1/-1;color:#384b69;line-height:1.35}
+#permitBoard table{width:100%;text-align:right;font-size:14px;border-collapse:collapse}
+#permitBoard td,#permitBoard th{padding:5px;border-bottom:1px solid #dfe5ec}
+#permitBoard summary{padding:10px 0;cursor:pointer}
+#zoneTag small{font-weight:400;color:#536381}
+#pc:has(#uxTabs) {overscroll-behavior:contain}
+#toolsArea{padding-bottom:85px}
+@media(min-width:941px){#bar #fq{width:clamp(210px,25vw,530px)}}
+
+#toolsArea summary{font-weight:600;cursor:pointer;padding:10px 0;color:#3734b9}
+.rankLine{display:grid;grid-template-columns:1fr 60px 40px;gap:6px;padding:7px 0;font-size:13px;border-bottom:1px solid #e6eaf2}
+.rankLine span:last-child{text-align:right}
+#pc #permTools{padding-bottom:36px}
