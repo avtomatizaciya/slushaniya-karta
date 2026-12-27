@@ -114,6 +114,13 @@ def build(out,cards):
  replace("card(selected);","card(selected);window.permitLayer?.attach(selected);")
  replace("if(b.dataset.p==='pm'&&D.find","if(b.dataset.p==='pm'&&!$('permDetail').hidden)setPanel('pm');else if(b.dataset.p==='pm'&&D.find")
 
+ # A date and act number identify an act, including when a later act cites it.
+ replace("const rows=X.registry.filter(row=>{", r"""const exactAct=/^(\d{2}\.\d{2}\.\d{4})\s+№?\s*(\d+)$/.exec(query.join(' '));
+ const rows=X.registry.filter(row=>{
+  if(exactAct)return (!verified||row.verified)&&row.date===exactAct[1]&&String(row.number)===exactAct[2];""")
+ # The map keeps bottom tabs up to 940px, including tablets.
+ page=page.replace("section{position:fixed;bottom:14px;left:14px;z-index:2147483645;",
+                   "section{position:fixed;bottom:var(--metric-bottom,14px);left:14px;z-index:2147483645;")
  replace('</head>','<style>'+read(assets/'layer.css')+'</style></head>')
  js=read(assets/'layer.js').replace('__ARCHIVE_FILE__',name).replace('__STORIES__',encode(stories))
  replace('</body>','<script>\n'+js+'\n</script></body>')

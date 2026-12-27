@@ -161,3 +161,7 @@ header[role=banner] nav.hub{display:flex;align-items:center;gap:4px;white-space:
 #permDetail .storyCard p{margin:6px 0}
 #permDetail .storyCard[data-level="address"]{border-left-color:#b26c22}
 #permDetail .storyCard[data-level="auto"]{border-left-color:#64748b}
+
+@media(max-width:940px){
+ #analytics-choice{--metric-bottom:calc(52px + env(safe-area-inset-bottom,0px))}
+}
